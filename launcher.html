@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Abrir Control de Gastos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Abrir Control de Gastos</h1>
+      <p class="subtitle">Usa este lanzador para que la app pueda cerrarse correctamente.</p>
+    </header>
+    <section class="panel">
+      <button id="open-app">Abrir app</button>
+    </section>
+  </div>
+  <script>
+    document.getElementById('open-app').addEventListener('click', () => {
+      const appWindow = window.open('index.html', 'control-gastos', 'width=1000,height=800')
+      if (!appWindow) {
+        alert('Permite ventanas emergentes en tu navegador para abrir la app.')
+        return
+      }
+      window.close()
+    })
+  </script>
+</body>
+</html>

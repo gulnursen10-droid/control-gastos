@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Control de Gastos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Control de Gastos - Familia</h1>
+      <p class="subtitle">Añade ingresos y gastos, realiza backups y filtra por fechas.</p>
+    </header>
+
+    <section class="panel">
+      <form id="transaction-form" class="form">
+        <input type="text" id="member" placeholder="Nombre del miembro" required>
+        <input type="text" id="description" placeholder="Descripción" required>
+        <input type="number" step="0.01" id="amount" placeholder="Cantidad (usa negativo para gasto)" required>
+        <input type="date" id="date" required>
+        <select id="category">
+          <option value="">Categoría (opcional)</option>
+          <option>Alimentos</option>
+          <option>Transporte</option>
+          <option>Hogar</option>
+          <option>Ocio</option>
+          <option>Salud</option>
+          <option>Otros</option>
+        </select>
+        <button type="submit">Añadir</button>
+      </form>
+
+      <div class="actions">
+        <div class="filter">
+          <label>Miembro <input type="text" id="filter-member" placeholder="Filtrar por miembro"></label>
+          <label>Desde <input type="date" id="filter-from"></label>
+          <label>Hasta <input type="date" id="filter-to"></label>
+          <button id="filter-btn">Filtrar</button>
+          <button id="clear-filter">Limpiar</button>
+        </div>
+
+        <div class="backup">
+          <button id="export-csv">Exportar CSV</button>
+          <label class="import-label">Importar CSV<input id="import-file" type="file" accept="text/csv" hidden></label>
+          <button id="close-btn" class="close-btn" type="button">Cerrar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary">
+      <div class="card">Ingresos: <strong id="total-income">0</strong></div>
+      <div class="card">Gastos: <strong id="total-expenses">0</strong></div>
+      <div class="card balance">Balance: <strong id="balance">0</strong></div>
+    </section>
+
+    <section class="transactions">
+      <table id="transactions-table">
+        <thead>
+          <tr><th>Fecha</th><th>Miembro</th><th>Descripción</th><th>Categoría</th><th>Cantidad</th><th>Acción</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
